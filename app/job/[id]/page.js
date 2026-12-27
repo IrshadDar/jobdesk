@@ -23,6 +23,13 @@ async function setStatus(form) {
   revalidatePath(`/job/${id}`);
 }
 
+async function saveResume(form) {
+  'use server';
+  const id = Number(form.get('id'));
+  await sql`update jobs set resume=${String(form.get('resume'))} where id=${id}`;
+  revalidatePath(`/job/${id}`);
+}
+
 export default async function Job({ params }) {
   const [j] = await sql`select * from jobs where id=${Number((await params).id) || 0}`;
   if (!j) notFound();
@@ -38,7 +45,10 @@ export default async function Job({ params }) {
       <form action={tailor}><input type="hidden" name="id" value={j.id} />
         <textarea name="jd" required placeholder="Paste the full job description" />
         <button>Write resume</button></form>
-      {j.resume && <p>Check every line, then press Ctrl+P to save as PDF.</p>}
+      {j.resume && <form action={saveResume}><input type="hidden" name="id" value={j.id} />
+        <p>Edit below, save, then press Ctrl+P to save as PDF.</p>
+        <textarea name="resume" rows={30} key={j.resume} defaultValue={j.resume} />
+        <button>Save changes</button></form>}
     </div>
     <pre>{j.resume}</pre>
   </main>;
