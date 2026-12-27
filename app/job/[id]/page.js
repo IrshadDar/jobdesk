@@ -37,7 +37,7 @@ const HEADINGS = /^(summary|skills|experience|projects|awards|certifications|edu
 function Resume({ text }) {
   const lines = v => (v || '').replace(/\\n/g, '\n').replace(/\*\*|^#+\s*/gm, '')
     .split('\n').map(l => l.trim()).filter(l => !/^[-=_]{3,}$/.test(l));
-  const [name, ...contact] = lines(process.env.RESUME_HEADER || 'IRSHAD AHMAD DAR\nPulwama, Jammu & Kashmir | +91 7006594818 | darirshad27@gmail.com').filter(Boolean);
+  const [name, ...contact] = lines(process.env.RESUME_HEADER || 'IRSHAD AHMAD DAR\nPulwama, Jammu & Kashmir | +91 7006594818 | darirshad27@gmail.com\nlinkedin.com/in/irshad-ahmad-dar-233599b3').filter(Boolean);
   const education = lines(process.env.RESUME_EDUCATION || 'EDUCATION\nB.Tech, Electronics and Communication, IUST, 2013, 78.8%\n12th (Non-Medical), JKBOSE, 2009, 75.4%\n10th, JKBOSE, 2005, 80.2%');
   const body = [...lines(text), '', ...education];
   const style = { font: '11pt/1.45 Arial, sans-serif', marginTop: '2rem' };
