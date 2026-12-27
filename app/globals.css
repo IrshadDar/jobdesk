@@ -1,0 +1,7 @@
+:root{color-scheme:light dark;--line:#8886}
+body{font:16px/1.5 Verdana,sans-serif;max-width:46rem;margin:auto;padding:1rem}
+li{list-style:none;border-bottom:1px solid var(--line);padding:1rem 0}
+ul{padding:0} b.score{font-size:1.5rem;margin-right:.75rem}
+textarea{width:100%;min-height:10rem} button,select{font:inherit;padding:.3rem .7rem}
+pre{white-space:pre-wrap;font:11pt/1.4 Arial,sans-serif}
+@media print{.noprint{display:none}}
