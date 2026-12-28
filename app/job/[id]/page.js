@@ -1,3 +1,4 @@
+import DownloadButton from '@/app/DownloadButton';
 import { sql } from '@/lib/db';
 import { ask } from '@/lib/ai';
 import { revalidatePath } from 'next/cache';
@@ -86,6 +87,7 @@ export default async function Job({ params }) {
         <textarea name="resume" rows={30} key={j.resume} defaultValue={text.trim()} />
         <button>Save changes</button></form>}
     </div>
+    {j.resume && <div className="noprint"><DownloadButton /></div>}
     {j.resume && <Resume text={text} />}
   </main>;
 }
